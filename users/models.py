@@ -26,6 +26,8 @@ class User(AbstractUser):
     region = models.CharField(
         "Область",
         max_length=40,
+        blank=True,
+        default="",
     )
     city = models.CharField(
         "Місто",
