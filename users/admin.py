@@ -16,13 +16,18 @@ class UserAdmin(BaseUserAdmin):
 
     list_display = (
         "username",
+        "last_name",
+        "first_name",
+        "patronymic",
+        "birth_date",
         "email",
         "postal_code",
+        "region",
         "city",
         "street",
         "building",
-        "apartment",
         "corpus",
+        "apartment",
         "is_address_verified",
         "is_building_moderator",
         "is_staff",
@@ -33,11 +38,16 @@ class UserAdmin(BaseUserAdmin):
         "is_staff",
         "is_superuser",
         "postal_code",
+        "region",
         "city",
     )
     search_fields = (
         "username",
         "email",
+        "last_name",
+        "first_name",
+        "patronymic",
+        "city",
         "street",
         "building",
         "postal_code",
@@ -50,15 +60,25 @@ class UserAdmin(BaseUserAdmin):
 
     fieldsets = BaseUserAdmin.fieldsets + (
         (
+            "Особисті дані",
+            {
+                "fields": (
+                    "patronymic",
+                    "birth_date",
+                ),
+            },
+        ),
+        (
             "Адреса",
             {
                 "fields": (
                     "postal_code",
+                    "region",
                     "city",
                     "street",
                     "building",
-                    "apartment",
                     "corpus",
+                    "apartment",
                 ),
             },
         ),
@@ -82,15 +102,27 @@ class UserAdmin(BaseUserAdmin):
         BaseUserAdmin.add_fieldsets
         + (
             (
+                "Особисті дані",
+                {
+                    "fields": (
+                        "first_name",
+                        "last_name",
+                        "patronymic",
+                        "birth_date",
+                    ),
+                },
+            ),
+            (
                 "Адреса",
                 {
                     "fields": (
                         "postal_code",
+                        "region",
                         "city",
                         "street",
                         "building",
-                        "apartment",
                         "corpus",
+                        "apartment",
                     ),
                 },
             ),

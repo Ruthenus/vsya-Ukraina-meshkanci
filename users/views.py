@@ -104,8 +104,32 @@ class NeighborsSearchView(APIView):
         ),
         parameters=[
             OpenApiParameter(
+                name="last_name",
+                description="Прізвище",
+                required=False,
+                type=str,
+            ),
+            OpenApiParameter(
+                name="first_name",
+                description="Імʼя",
+                required=False,
+                type=str,
+            ),
+            OpenApiParameter(
+                name="patronymic",
+                description="По батькові",
+                required=False,
+                type=str,
+            ),
+            OpenApiParameter(
                 name="postal_code",
                 description="Поштовий індекс",
+                required=False,
+                type=str,
+            ),
+            OpenApiParameter(
+                name="region",
+                description="Область",
                 required=False,
                 type=str,
             ),
@@ -208,6 +232,28 @@ class NeighborsSearchView(APIView):
             )
             has_filter = True
 
+        if last_name := params.get("last_name"):
+            qs = qs.filter(
+                last_name__icontains=last_name
+            )
+            has_filter = True
+
+        if first_name := params.get("first_name"):
+            qs = qs.filter(
+                first_name__icontains=first_name
+            )
+            has_filter = True
+
+        if patronymic := params.get("patronymic"):
+            qs = qs.filter(
+                patronymic__icontains=patronymic
+            )
+            has_filter = True
+
+        if region := params.get("region"):
+            qs = qs.filter(region__iexact=region)
+            has_filter = True
+
         if not has_filter:
             return Response(
                 {
@@ -235,6 +281,7 @@ class NeighborsSearchView(APIView):
             )
 
         qs = qs.order_by(
+            "region",
             "city",
             "street",
             "building",

@@ -1,13 +1,13 @@
-"""Модель жителя (кастомний User).
+"""Модель жителя (власний User).
 
-Кастомний користувач через AbstractUser:
-https://docs.djangoproject.com/en/5.0/topics/auth/customizing/#substituting-a-custom-user-model
+Власний користувач через AbstractUser:
+https://docs.djangoproject.com/en/6.0/topics/auth/customizing/#substituting-a-custom-user-model
 
 Поля моделі:
-https://docs.djangoproject.com/en/5.0/ref/models/fields/
+https://docs.djangoproject.com/en/6.0/ref/models/fields/
 
 Індекси:
-https://docs.djangoproject.com/en/5.0/ref/models/indexes/
+https://docs.djangoproject.com/en/6.0/ref/models/indexes/
 """
 from django.contrib.auth.models import (
     AbstractUser,
@@ -16,42 +16,49 @@ from django.db import models
 
 
 class User(AbstractUser):
-    """Житель, привʼязаний до адреси.
-
-    Пошук по всій країні під шляхом
-    https://nomer.org/allUkraine
-    """
+    """Житель, привʼязаний до адреси. Пошук по всій країні"""
 
     postal_code = models.CharField(
         "Поштовий індекс",
-        max_length=10,
+        max_length=5,
         db_index=True,
+    )
+    region = models.CharField(
+        "Область",
+        max_length=40,
     )
     city = models.CharField(
         "Місто",
-        max_length=100,
+        max_length=80,
     )
     street = models.CharField(
         "Вулиця",
-        max_length=150,
+        max_length=120,
     )
     building = models.CharField(
         "Будинок",
-        max_length=20,
+        max_length=10,
+    )
+    corpus = models.CharField(
+        "Корпус",
+        max_length=4,
+        blank=True,
     )
     apartment = models.CharField(
         "Квартира",
-        max_length=20,
+        max_length=5,
         blank=True,
     )
-    # Корпус будинку (напр. "А", "2", "Б")
-    # замість поверху — типово для ЖК України
-    corpus = models.CharField(
-        "Корпус",
-        max_length=20,
+    patronymic = models.CharField(
+        "По батькові",
+        max_length=100,
         blank=True,
     )
-
+    birth_date = models.DateField(
+        "Дата народження",
+        null=True,
+        blank=True,
+    )
     bio = models.TextField(
         "Про себе",
         blank=True,
@@ -105,6 +112,7 @@ class User(AbstractUser):
             models.Index(
                 fields=[
                     "postal_code",
+                    "region",
                     "city",
                     "street",
                     "building",
@@ -123,6 +131,7 @@ class User(AbstractUser):
         """Повна адреса одним рядком."""
         parts = [
             self.postal_code,
+            self.region,
             self.city,
             self.street,
             f"буд. {self.building}",
@@ -151,11 +160,16 @@ class User(AbstractUser):
             f"{self.building}"
         ).lower()
 
+    @property
+    def full_name(self) -> str:
+        parts = [self.last_name, self.first_name, self.patronymic]
+        return " ".join(p for p in parts if p)
+
     def can_verify_user(
-        self,
-        target_user: "User",
+            self,
+            target_user: "User",
     ) -> bool:
-        """Чи може цей юзер підтвердити
+        """Чи може цей користувач підтвердити
         адресу іншого жителя.
         """
         if self.is_superuser or self.is_staff:
@@ -165,6 +179,6 @@ class User(AbstractUser):
         if not self.is_address_verified:
             return False
         return (
-            self.building_key
-            == target_user.building_key
+                self.building_key
+                == target_user.building_key
         )

@@ -52,6 +52,7 @@ class LoginState(StatesGroup):
 
 
 class SearchState(StatesGroup):
+    waiting_region = State()
     waiting_city = State()
     waiting_street = State()
     waiting_building = State()
@@ -182,8 +183,7 @@ async def cmd_me(message: Message):
         me = client.get_me()
         await message.answer(
             f"<b>{me['username']}</b>\n"
-            f"{me.get('full_address')}\n"
-            f"Корпус: {me.get('corpus') or '—'}",
+            f"{me.get('full_address')}\n",
             parse_mode="HTML",
         )
     except Exception as e:
@@ -228,6 +228,22 @@ async def search_by_index(message: Message):
 async def start_country_search(
     message: Message, state: FSMContext
 ):
+    await state.set_state(
+        SearchState.waiting_city
+    )
+    await message.answer(
+        "Місто (або - пропустити):"
+    )
+
+
+@dp.message(SearchState.waiting_region)
+async def process_region(
+    message: Message, state: FSMContext
+):
+    if message.text.strip() != "-":
+        await state.update_data(
+            region=message.text.strip()
+        )
     await state.set_state(
         SearchState.waiting_city
     )
@@ -321,6 +337,7 @@ async def show_people(
         text += (
             f"• <b>{n['username']}</b> "
             f"(id={n['id']})\n"
+            f"  {n.get('oblast') or n.get('region') or ''}, "
             f"  {n.get('city', '')}, "
             f"{n['street']}, "
             f"буд. {n['building']}\n\n"

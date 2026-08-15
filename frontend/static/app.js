@@ -70,7 +70,7 @@ document.querySelectorAll(".tabs button").forEach((btn) => {
 
 document.getElementById("btn-search").onclick = async () => {
   const params = new URLSearchParams();
-  ["city", "street", "building", "corpus"].forEach((k) => {
+  ["region", "city", "street", "building", "corpus"].forEach((k) => {
     const el = document.getElementById("q-" + k);
     if (el && el.value.trim()) params.set(k, el.value.trim());
   });
