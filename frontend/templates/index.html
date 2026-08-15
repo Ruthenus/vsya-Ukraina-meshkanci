@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Вся Україна — мешканці</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header>
+    <h1>nomer.org/allUkraine</h1>
+    <p class="sub">Вся Україна — мешканці</p>
+  </header>
+
+  <main>
+    <section id="auth" class="card">
+      <h2>Вхід</h2>
+      <input id="username" placeholder="username" />
+      <input id="password" type="password" placeholder="пароль" />
+      <button id="btn-login">Увійти</button>
+      <p id="auth-msg" class="msg"></p>
+    </section>
+
+    <section id="app" class="card hidden">
+      <p id="me-line"></p>
+      <div class="tabs">
+        <button data-tab="search">Пошук</button>
+        <button data-tab="posts">Пости</button>
+        <button data-tab="pm">Повідомлення</button>
+        <button data-tab="tg">Telegram</button>
+      </div>
+
+      <div id="tab-search" class="tab">
+        <input id="q-city" placeholder="Місто" />
+        <input id="q-street" placeholder="Вулиця" />
+        <input id="q-building" placeholder="Будинок" />
+        <input id="q-corpus" placeholder="Корпус" />
+        <button id="btn-search">Шукати</button>
+        <div id="search-results"></div>
+      </div>
+
+      <div id="tab-posts" class="tab hidden">
+        <textarea id="post-text" placeholder="Новий пост..."></textarea>
+        <button id="btn-post">Опублікувати</button>
+        <div id="posts-list"></div>
+      </div>
+
+      <div id="tab-pm" class="tab hidden">
+        <input id="pm-id" placeholder="ID отримувача" />
+        <input id="pm-text" placeholder="Текст" />
+        <button id="btn-pm">Надіслати</button>
+        <div id="pm-list"></div>
+      </div>
+
+      <div id="tab-tg" class="tab hidden">
+        <p>Привʼязка Telegram ID до акаунта</p>
+        <input id="tg-id" placeholder="Ваш Telegram ID (число)" />
+        <button id="btn-tg-link">Привʼязати</button>
+        <button id="btn-tg-unlink">Відвʼязати</button>
+        <p id="tg-msg" class="msg"></p>
+      </div>
+
+      <button id="btn-logout" class="logout">Вийти</button>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
